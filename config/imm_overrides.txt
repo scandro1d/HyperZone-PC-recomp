@@ -1,0 +1,12 @@
+# Immediate-operand overrides applied by tools/recomp.py.
+# Format: ADDRESS EXPRESSION   -> the instruction's #immediate becomes (original + EXPRESSION).
+#         ADDRESS ! C-STATEMENT -> statement run before the instruction.
+# Banks $00-$7F and their $80-$FF mirrors both match.
+
+# ---- HyperZone (USA)
+# Metasprite writer 009D8D: piece X = offset + $12BB (16-bit). A piece is skipped when the X high
+# byte is not 0 or $FF, i.e. X >= 256; for X in -256..-1 it sets the OAM X-high bit. With
+# widescreen, let pieces with X in 256..256+margin through as well: the INC/BNE that follows then
+# sees $FF -> 0 and sets the X-high bit, so OAM X = 256+n, which the widened PPU shows in the
+# right side area. ($00,X holds the low byte of X; D = 0 here.)
+009DE2 ! if ((C->a & 0xff) == 1 && R8((uint16_t)C->x) < g_wsObjMargin) C->a = (C->a & 0xff00) | 0xff;

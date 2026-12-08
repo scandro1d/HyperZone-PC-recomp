@@ -1,0 +1,25 @@
+# ROM and everything derived from it: never commit or share
+*.sfc
+*.smc
+gen/
+build/
+rom_path.txt
+# the game as built by Builder.exe / build_game.bat into this folder
+/HyperZone.exe
+/SDL2.dll
+# runtime files
+hyperzone.ini
+hyperzone.state
+menusound.bin
+entries_found.txt
+shader_errors.txt
+screenshots/
+builder_log.txt
+# development
+release/
+t/
+builder/Builder.exe
+__pycache__/
+/exe.png
+# source scans for tools/prepare_extras.py (the staged extras/ are committed)
+/box art/
